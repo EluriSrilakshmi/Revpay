@@ -1,0 +1,238 @@
+2026-01-30 01:24:52 [main] DEBUG com.revpay - DAO: UserDao.save - Saving user: gaffoor@duck.com
+2026-01-30 01:24:53 [main] INFO  com.revpay - User saved successfully: userId=5, email=gaffoor@duck.com
+2026-01-30 01:24:54 [main] DEBUG com.revpay - DAO: UserSecurityDao.save - Saving security for userId: 5
+2026-01-30 01:24:54 [main] DEBUG com.revpay - DAO: WalletDao.save - Saving wallet for userId: 5
+2026-01-30 01:24:54 [main] INFO  com.revpay - Wallet saved: walletId=4, userId=5
+2026-01-30 01:24:54 [main] INFO  com.revpay - Wallet created for userId: 5
+2026-01-30 01:26:02 [main] DEBUG com.revpay - DAO: BusinessDao.save - Saving business: Cotton Enterprises
+2026-01-30 01:26:02 [main] INFO  com.revpay - Business saved: businessId=1, name=Cotton Enterprises
+2026-01-30 01:26:02 [main] INFO  com.revpay - Business created: businessId=1, userId=5
+2026-01-30 01:26:02 [main] INFO  com.revpay - Business profile created for userId: 5
+2026-01-30 01:26:02 [main] DEBUG com.revpay - DAO: BusinessDao.findByUserId - Finding business for user ID: 5
+2026-01-30 01:26:27 [main] DEBUG com.revpay - DAO: WalletDao.findByUserId - Finding wallet for userId: 5
+2026-01-30 01:26:38 [main] DEBUG com.revpay - DAO: WalletDao.findByUserId - Finding wallet for userId: 5
+2026-01-30 01:26:38 [main] DEBUG com.revpay - DAO: WalletDao.updateBalance - Updating balance for walletId: 4 to: 2000000
+2026-01-30 01:26:38 [main] DEBUG com.revpay - DAO: TransactionDao.save - Saving transaction: from=null, to=5
+2026-01-30 01:27:10 [main] DEBUG com.revpay - DAO: WalletDao.findByUserId - Finding wallet for userId: 5
+2026-01-30 01:27:10 [main] DEBUG com.revpay - DAO: WalletDao.updateBalance - Updating balance for walletId: 4 to: 1980000
+2026-01-30 01:27:10 [main] DEBUG com.revpay - DAO: TransactionDao.save - Saving transaction: from=5, to=null
+2026-01-30 01:27:17 [main] DEBUG com.revpay - DAO: TransactionDao.findByUserId - Finding transactions for userId: 5
+2026-01-30 09:21:56 [main] DEBUG com.revpay - DAO: UserDao.save - Saving user: 
+2026-01-30 09:21:57 [main] ERROR com.revpay - DAO_ERROR: UserDao.save - ORA-01400: cannot insert NULL into ("REVPAY1"."USERS"."EMAIL")
+
+https://docs.oracle.com/error-help/db/ora-01400/
+java.sql.SQLIntegrityConstraintViolationException: ORA-01400: cannot insert NULL into ("REVPAY1"."USERS"."EMAIL")
+
+https://docs.oracle.com/error-help/db/ora-01400/
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:702) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:608) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4C8Oall.processError(T4C8Oall.java:1330) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CTTIfun.receive(T4CTTIfun.java:1102) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CTTIfun.doRPC(T4CTTIfun.java:456) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4C8Oall.doOALL(T4C8Oall.java:498) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java:272) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CPreparedStatement.executeForRows(T4CPreparedStatement.java:1451) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OracleStatement.executeSQLStatement(OracleStatement.java:1958) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OracleStatement.doExecuteWithTimeout(OracleStatement.java:1594) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OraclePreparedStatement.executeInternal(OraclePreparedStatement.java:3754) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OraclePreparedStatement.executeLargeUpdate(OraclePreparedStatement.java:4100) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OraclePreparedStatement.executeUpdate(OraclePreparedStatement.java:4071) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OraclePreparedStatementWrapper.executeUpdate(OraclePreparedStatementWrapper.java:997) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at com.revpay.dao.impl.UserDaoImpl.save(UserDaoImpl.java:69) [classes/:?]
+	at com.revpay.service.impl.UserServiceImpl.createUser(UserServiceImpl.java:27) [classes/:?]
+	at com.revpay.controller.AuthController.register(AuthController.java:69) [classes/:?]
+	at com.revpay.main.MainApplication.handleRegistration(MainApplication.java:42) [classes/:?]
+	at com.revpay.main.MainApplication.main(MainApplication.java:32) [classes/:?]
+Caused by: oracle.jdbc.OracleDatabaseException: ORA-01400: cannot insert NULL into ("REVPAY1"."USERS"."EMAIL")
+
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:710) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	... 18 more
+2026-01-30 09:21:57 [main] ERROR com.revpay - Registration failed: Failed to save user: 
+com.revpay.exception.DatabaseOperationException: Failed to save user: 
+	at com.revpay.dao.impl.UserDaoImpl.save(UserDaoImpl.java:83) ~[classes/:?]
+	at com.revpay.service.impl.UserServiceImpl.createUser(UserServiceImpl.java:27) ~[classes/:?]
+	at com.revpay.controller.AuthController.register(AuthController.java:69) [classes/:?]
+	at com.revpay.main.MainApplication.handleRegistration(MainApplication.java:42) [classes/:?]
+	at com.revpay.main.MainApplication.main(MainApplication.java:32) [classes/:?]
+Caused by: java.sql.SQLIntegrityConstraintViolationException: ORA-01400: cannot insert NULL into ("REVPAY1"."USERS"."EMAIL")
+
+https://docs.oracle.com/error-help/db/ora-01400/
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:702) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:608) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4C8Oall.processError(T4C8Oall.java:1330) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CTTIfun.receive(T4CTTIfun.java:1102) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CTTIfun.doRPC(T4CTTIfun.java:456) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4C8Oall.doOALL(T4C8Oall.java:498) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java:272) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CPreparedStatement.executeForRows(T4CPreparedStatement.java:1451) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OracleStatement.executeSQLStatement(OracleStatement.java:1958) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OracleStatement.doExecuteWithTimeout(OracleStatement.java:1594) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OraclePreparedStatement.executeInternal(OraclePreparedStatement.java:3754) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OraclePreparedStatement.executeLargeUpdate(OraclePreparedStatement.java:4100) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OraclePreparedStatement.executeUpdate(OraclePreparedStatement.java:4071) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OraclePreparedStatementWrapper.executeUpdate(OraclePreparedStatementWrapper.java:997) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at com.revpay.dao.impl.UserDaoImpl.save(UserDaoImpl.java:69) ~[classes/:?]
+	... 4 more
+Caused by: oracle.jdbc.OracleDatabaseException: ORA-01400: cannot insert NULL into ("REVPAY1"."USERS"."EMAIL")
+
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:710) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:608) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4C8Oall.processError(T4C8Oall.java:1330) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CTTIfun.receive(T4CTTIfun.java:1102) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CTTIfun.doRPC(T4CTTIfun.java:456) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4C8Oall.doOALL(T4C8Oall.java:498) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java:272) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CPreparedStatement.executeForRows(T4CPreparedStatement.java:1451) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OracleStatement.executeSQLStatement(OracleStatement.java:1958) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OracleStatement.doExecuteWithTimeout(OracleStatement.java:1594) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OraclePreparedStatement.executeInternal(OraclePreparedStatement.java:3754) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OraclePreparedStatement.executeLargeUpdate(OraclePreparedStatement.java:4100) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OraclePreparedStatement.executeUpdate(OraclePreparedStatement.java:4071) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OraclePreparedStatementWrapper.executeUpdate(OraclePreparedStatementWrapper.java:997) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at com.revpay.dao.impl.UserDaoImpl.save(UserDaoImpl.java:69) ~[classes/:?]
+	... 4 more
+2026-01-30 09:27:01 [main] DEBUG com.revpay - DAO: UserDao.findByEmailOrPhone - Finding user: avinash.kola@gmail.com
+2026-01-30 09:28:25 [main] DEBUG com.revpay - DAO: UserDao.save - Saving user: shivamintu964@gmail.com
+2026-01-30 09:28:26 [main] INFO  com.revpay - User saved successfully: userId=7, email=shivamintu964@gmail.com
+2026-01-30 09:28:27 [main] DEBUG com.revpay - DAO: UserSecurityDao.save - Saving security for userId: 7
+2026-01-30 09:28:27 [main] DEBUG com.revpay - DAO: WalletDao.save - Saving wallet for userId: 7
+2026-01-30 09:28:27 [main] INFO  com.revpay - Wallet saved: walletId=5, userId=7
+2026-01-30 09:28:27 [main] INFO  com.revpay - Wallet created for userId: 7
+2026-01-30 09:29:03 [main] DEBUG com.revpay - DAO: BusinessDao.save - Saving business: Bhavani restaurent
+2026-01-30 09:29:03 [main] INFO  com.revpay - Business saved: businessId=2, name=Bhavani restaurent
+2026-01-30 09:29:03 [main] INFO  com.revpay - Business created: businessId=2, userId=7
+2026-01-30 09:29:03 [main] INFO  com.revpay - Business profile created for userId: 7
+2026-01-30 09:29:03 [main] DEBUG com.revpay - DAO: BusinessDao.findByUserId - Finding business for user ID: 7
+2026-01-30 09:29:37 [main] DEBUG com.revpay - DAO: LoanApplicationDao.save - Saving loan for business: 2
+2026-01-30 09:29:37 [main] INFO  com.revpay - Loan application saved: loanId=1, amount=10000
+2026-01-30 09:29:37 [main] INFO  com.revpay - Loan application created: id=1, businessId=2, amount=10000
+2026-01-30 09:39:20 [main] DEBUG com.revpay - DAO: UserDao.findByEmailOrPhone - Finding user: admin@revpay.com
+2026-01-30 09:43:35 [main] DEBUG com.revpay - DAO: UserDao.findAll - Fetching all users
+2026-01-30 09:43:44 [main] DEBUG com.revpay - DAO: BusinessDao.findAll - Fetching all businesses
+2026-01-30 09:44:05 [main] DEBUG com.revpay - DAO: UserDao.findById - Finding user by id: 1
+2026-01-30 09:45:26 [main] DEBUG com.revpay - DAO: UserDao.findById - Finding user by id: 1
+2026-01-30 09:45:41 [main] DEBUG com.revpay - DAO: BusinessDao.findById - Finding business ID: 1
+2026-01-30 09:45:41 [main] DEBUG com.revpay - DAO: BusinessDao.update - Updating business: 1
+2026-01-30 09:45:41 [main] INFO  com.revpay - Business updated: businessId=1
+2026-01-30 09:45:41 [main] INFO  com.revpay - Business updated: businessId=1
+2026-01-30 09:47:14 [main] DEBUG com.revpay - DAO: UserDao.findById - Finding user by id: 1
+2026-01-30 09:48:37 [main] DEBUG com.revpay - DAO: UserDao.findById - Finding user by id: 1
+2026-01-30 09:48:44 [main] DEBUG com.revpay - DAO: UserDao.findById - Finding user by id: 2
+2026-01-30 09:48:53 [main] DEBUG com.revpay - DAO: UserDao.findById - Finding user by id: 4
+2026-01-30 09:48:57 [main] DEBUG com.revpay - DAO: UserDao.findById - Finding user by id: 5
+2026-01-30 09:49:24 [main] DEBUG com.revpay - DAO: UserDao.updateStatus - Updating status for userId: 5
+2026-01-30 09:49:24 [main] INFO  com.revpay - User status updated: userId=5, status=ACTIVE
+2026-01-30 10:32:38 [main] DEBUG com.revpay - DAO: UserDao.findAll - Fetching all users
+2026-01-30 10:32:51 [main] DEBUG com.revpay - DAO: WalletDao.findByUserId - Finding wallet for userId: 0
+2026-01-30 10:32:51 [main] ERROR com.revpay - Error in PersonalUserController menu
+java.lang.NullPointerException: Cannot invoke "com.revpay.model.Wallet.getCurrency()" because "wallet" is null
+	at com.revpay.controller.PersonalUserController.viewWallet(PersonalUserController.java:67) ~[classes/:?]
+	at com.revpay.controller.PersonalUserController.showMenu(PersonalUserController.java:47) [classes/:?]
+	at com.revpay.controller.AdminController.showAdminMenu(AdminController.java:54) [classes/:?]
+	at com.revpay.main.MainApplication.routeUser(MainApplication.java:63) [classes/:?]
+	at com.revpay.main.MainApplication.handleLogin(MainApplication.java:52) [classes/:?]
+	at com.revpay.main.MainApplication.main(MainApplication.java:34) [classes/:?]
+2026-01-30 10:34:47 [main] DEBUG com.revpay - DAO: BusinessDao.findById - Finding business ID: 5
+2026-01-30 10:34:54 [main] DEBUG com.revpay - DAO: UserDao.findAll - Fetching all users
+2026-01-30 10:35:09 [main] DEBUG com.revpay - DAO: BusinessDao.findById - Finding business ID: 7
+2026-01-30 10:35:20 [main] DEBUG com.revpay - DAO: BusinessDao.findById - Finding business ID: 1
+2026-01-30 10:35:21 [main] DEBUG com.revpay - DAO: BusinessDao.update - Updating business: 1
+2026-01-30 10:35:21 [main] INFO  com.revpay - Business updated: businessId=1
+2026-01-30 10:35:21 [main] INFO  com.revpay - Business updated: businessId=1
+2026-01-30 11:01:28 [main] DEBUG com.revpay - DAO: UserDao.findByEmailOrPhone - Finding user: shivamintu964@gmail.com
+2026-01-30 11:01:29 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 7
+2026-01-30 11:01:29 [main] DEBUG com.revpay - DAO: UserSecurityDao.updateFailedLoginAttempts - Updating failed attempts for userId: 7 to: 1
+2026-01-30 11:02:27 [main] DEBUG com.revpay - DAO: UserDao.findByEmailOrPhone - Finding user: gaffoor@duck.com
+2026-01-30 11:02:27 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 5
+2026-01-30 11:02:28 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 5
+2026-01-30 11:02:28 [main] DEBUG com.revpay - DAO: BusinessDao.findByUserId - Finding business for user ID: 5
+2026-01-30 11:03:11 [main] DEBUG com.revpay - DAO: UserDao.findByEmailOrPhone - Finding user: shivamintu964@gmail.com
+2026-01-30 11:03:11 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 7
+2026-01-30 11:03:12 [main] DEBUG com.revpay - DAO: UserSecurityDao.updateFailedLoginAttempts - Updating failed attempts for userId: 7 to: 2
+2026-01-30 11:03:18 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 7
+2026-01-30 11:03:59 [main] DEBUG com.revpay - DAO: UserDao.findByEmailOrPhone - Finding user: shivamintu964@gmail.com
+2026-01-30 11:03:59 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 7
+2026-01-30 11:04:00 [main] DEBUG com.revpay - DAO: UserSecurityDao.updateFailedLoginAttempts - Updating failed attempts for userId: 7 to: 3
+2026-01-30 11:04:03 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 7
+2026-01-30 11:05:06 [main] DEBUG com.revpay - DAO: UserDao.save - Saving user: abdullah@yahoo.com
+2026-01-30 11:05:06 [main] INFO  com.revpay - User saved successfully: userId=9, email=abdullah@yahoo.com
+2026-01-30 11:05:07 [main] DEBUG com.revpay - DAO: UserSecurityDao.save - Saving security for userId: 9
+2026-01-30 11:05:07 [main] DEBUG com.revpay - DAO: WalletDao.save - Saving wallet for userId: 9
+2026-01-30 11:05:07 [main] INFO  com.revpay - Wallet saved: walletId=6, userId=9
+2026-01-30 11:05:07 [main] INFO  com.revpay - Wallet created for userId: 9
+2026-01-30 11:05:23 [main] DEBUG com.revpay - DAO: UserDao.findByEmailOrPhone - Finding user: abdullah@yahoo.com
+2026-01-30 11:05:23 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 9
+2026-01-30 11:05:24 [main] DEBUG com.revpay - DAO: UserSecurityDao.updateFailedLoginAttempts - Updating failed attempts for userId: 9 to: 1
+2026-01-30 11:05:29 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 9
+2026-01-30 11:05:34 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 9
+2026-01-30 11:05:45 [main] DEBUG com.revpay - DAO: UserSecurityDao.updatePassword - Updating password for userId: 9
+2026-01-30 11:05:45 [main] DEBUG com.revpay - DAO: UserSecurityDao.unlockAccount - Unlocking account for userId: 9
+2026-01-30 11:05:45 [main] DEBUG com.revpay - DAO: UserSecurityDao.updateFailedLoginAttempts - Updating failed attempts for userId: 9 to: 0
+2026-01-30 11:06:01 [main] DEBUG com.revpay - DAO: UserDao.findByEmailOrPhone - Finding user: abdullah@yahoo.com
+2026-01-30 11:06:01 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 9
+2026-01-30 11:06:01 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 9
+2026-01-30 11:29:10 [main] DEBUG com.revpay - DAO: UserDao.findByEmailOrPhone - Finding user: abdullah@yahoo.com
+2026-01-30 11:29:12 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 9
+2026-01-30 11:29:12 [main] DEBUG com.revpay - DAO: UserSecurityDao.updateFailedLoginAttempts - Updating failed attempts for userId: 9 to: 1
+2026-01-30 11:29:15 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 9
+2026-01-30 11:29:20 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 9
+2026-01-30 11:29:37 [main] DEBUG com.revpay - DAO: UserSecurityDao.updatePassword - Updating password for userId: 9
+2026-01-30 11:29:37 [main] DEBUG com.revpay - DAO: UserSecurityDao.unlockAccount - Unlocking account for userId: 9
+2026-01-30 11:29:38 [main] DEBUG com.revpay - DAO: UserSecurityDao.updateFailedLoginAttempts - Updating failed attempts for userId: 9 to: 0
+2026-01-30 12:00:11 [main] DEBUG com.revpay - DAO: UserDao.findByEmailOrPhone - Finding user: abdullah@yahoo.com
+2026-01-30 12:00:12 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 9
+2026-01-30 12:00:12 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 9
+2026-01-30 12:02:13 [main] DEBUG com.revpay - DAO: UserDao.findByEmailOrPhone - Finding user: gaffoor@duck.com
+2026-01-30 12:02:14 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 5
+2026-01-30 12:02:14 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 5
+2026-01-30 12:02:14 [main] DEBUG com.revpay - DAO: BusinessDao.findByUserId - Finding business for user ID: 5
+2026-01-30 12:03:01 [main] DEBUG com.revpay - DAO: InvoiceDao.save - Saving invoice for: Mr. Abdullah
+2026-01-30 12:03:01 [main] INFO  com.revpay - Invoice saved: invoiceId=1, amount=200
+2026-01-30 12:03:01 [main] INFO  com.revpay - Invoice created: invoiceId=1, businessId=1, amount=200
+2026-01-30 12:03:27 [main] DEBUG com.revpay - DAO: InvoiceDao.findById - Finding invoice ID: 1
+2026-01-30 12:03:27 [main] DEBUG com.revpay - DAO: InvoiceDao.updateStatus - Updating status: 1 to PAID
+2026-01-30 12:03:28 [main] ERROR com.revpay - DAO_ERROR: InvoiceDao.updateStatus - ORA-00904: "UPDATED_AT": invalid identifier
+
+https://docs.oracle.com/error-help/db/ora-00904/
+java.sql.SQLSyntaxErrorException: ORA-00904: "UPDATED_AT": invalid identifier
+
+https://docs.oracle.com/error-help/db/ora-00904/
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:702) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:608) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4C8Oall.processError(T4C8Oall.java:1330) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CTTIfun.receive(T4CTTIfun.java:1102) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CTTIfun.doRPC(T4CTTIfun.java:456) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4C8Oall.doOALL(T4C8Oall.java:498) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java:272) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.T4CPreparedStatement.executeForRows(T4CPreparedStatement.java:1451) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OracleStatement.executeSQLStatement(OracleStatement.java:1958) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OracleStatement.doExecuteWithTimeout(OracleStatement.java:1594) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OraclePreparedStatement.executeInternal(OraclePreparedStatement.java:3754) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OraclePreparedStatement.executeLargeUpdate(OraclePreparedStatement.java:4100) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OraclePreparedStatement.executeUpdate(OraclePreparedStatement.java:4071) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at oracle.jdbc.driver.OraclePreparedStatementWrapper.executeUpdate(OraclePreparedStatementWrapper.java:997) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	at com.revpay.dao.impl.InvoiceDaoImpl.updateStatus(InvoiceDaoImpl.java:128) [main/:?]
+	at com.revpay.service.impl.InvoiceServiceImpl.updateInvoiceStatus(InvoiceServiceImpl.java:67) [main/:?]
+	at com.revpay.controller.BusinessUserController.updateInvoiceStatus(BusinessUserController.java:144) [main/:?]
+	at com.revpay.controller.BusinessUserController.showBusinessMenu(BusinessUserController.java:76) [main/:?]
+	at com.revpay.main.MainApplication.routeUser(MainApplication.java:61) [main/:?]
+	at com.revpay.main.MainApplication.handleLogin(MainApplication.java:52) [main/:?]
+	at com.revpay.main.MainApplication.main(MainApplication.java:34) [main/:?]
+Caused by: oracle.jdbc.OracleDatabaseException: ORA-00904: "UPDATED_AT": invalid identifier
+
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:710) ~[ojdbc11-23.3.0.23.09.jar:23.3.0.23.09]
+	... 20 more
+2026-01-30 12:08:28 [main] DEBUG com.revpay - DAO: UserDao.findByEmailOrPhone - Finding user: gaffoor@duck.com
+2026-01-30 12:08:29 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 5
+2026-01-30 12:08:29 [main] DEBUG com.revpay - DAO: UserSecurityDao.findByUserId - Finding security for userId: 5
+2026-01-30 12:08:29 [main] DEBUG com.revpay - DAO: BusinessDao.findByUserId - Finding business for user ID: 5
+2026-01-30 12:08:34 [main] DEBUG com.revpay - DAO: InvoiceDao.findByBusinessId - Finding invoices for business: 1
+2026-01-30 12:08:54 [main] DEBUG com.revpay - DAO: InvoiceDao.findById - Finding invoice ID: 1
+2026-01-30 12:08:54 [main] DEBUG com.revpay - DAO: InvoiceDao.updateStatus - Updating status: 1 to PAID
+2026-01-30 12:08:54 [main] INFO  com.revpay - Invoice status updated: invoiceId=1, status=PAID
+2026-01-30 12:08:54 [main] INFO  com.revpay - Invoice status updated: invoiceId=1, status=PAID
+2026-01-30 12:09:19 [main] DEBUG com.revpay - DAO: LoanApplicationDao.findByBusinessId - Finding loans for business: 1
+2026-01-30 12:10:43 [main] DEBUG com.revpay - DAO: LoanApplicationDao.save - Saving loan for business: 1
+2026-01-30 12:10:43 [main] INFO  com.revpay - Loan application saved: loanId=2, amount=2000000
+2026-01-30 12:10:43 [main] INFO  com.revpay - Loan application created: id=2, businessId=1, amount=2000000
+2026-01-30 12:10:55 [main] DEBUG com.revpay - DAO: LoanApplicationDao.findByBusinessId - Finding loans for business: 1

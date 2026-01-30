@@ -1,0 +1,6 @@
+2026-01-30 01:26:38 [main] INFO  com.revpay.transaction - WALLET_UPDATE: userId=4, oldBalance=N/A, newBalance=2000000, operation=UPDATE
+2026-01-30 01:26:39 [main] INFO  com.revpay.transaction - TRANSACTION: id=2, from=null, to=5, amount=2000000, type=ADD_MONEY, status=COMPLETED
+2026-01-30 01:26:39 [main] INFO  com.revpay.transaction - WALLET_UPDATE: userId=5, oldBalance=0, newBalance=2000000, operation=ADD_MONEY
+2026-01-30 01:27:10 [main] INFO  com.revpay.transaction - WALLET_UPDATE: userId=4, oldBalance=N/A, newBalance=1980000, operation=UPDATE
+2026-01-30 01:27:10 [main] INFO  com.revpay.transaction - TRANSACTION: id=3, from=5, to=null, amount=20000, type=WITHDRAW, status=COMPLETED
+2026-01-30 01:27:10 [main] INFO  com.revpay.transaction - WALLET_UPDATE: userId=5, oldBalance=2000000, newBalance=1980000, operation=WITHDRAW

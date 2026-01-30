@@ -1,0 +1,32 @@
+2026-01-30 01:24:54 [main] INFO  com.revpay.security - SECURITY_EVENT: type=SECURITY_CREATED, userId=5, details=User security record created
+2026-01-30 01:24:54 [main] INFO  com.revpay.security - REGISTRATION: userId=5, email=security-created
+2026-01-30 01:26:02 [main] INFO  com.revpay.security - REGISTRATION: userId=5, email=gaffoor@duck.com
+2026-01-30 09:27:02 [main] WARN  com.revpay.security - LOGIN_FAILED: email=avinash.kola@gmail.com
+2026-01-30 09:28:27 [main] INFO  com.revpay.security - SECURITY_EVENT: type=SECURITY_CREATED, userId=7, details=User security record created
+2026-01-30 09:28:27 [main] INFO  com.revpay.security - REGISTRATION: userId=7, email=security-created
+2026-01-30 09:29:03 [main] INFO  com.revpay.security - REGISTRATION: userId=7, email=shivamintu964@gmail.com
+2026-01-30 09:39:20 [main] WARN  com.revpay.security - LOGIN_FAILED: email=admin@revpay.com
+2026-01-30 11:01:29 [main] WARN  com.revpay.security - LOGIN_FAILED: email=null
+2026-01-30 11:02:28 [main] INFO  com.revpay.security - LOGIN_SUCCESS: userId=5, email=null
+2026-01-30 11:02:28 [main] INFO  com.revpay.security - LOGIN_SUCCESS: userId=5, email=gaffoor@duck.com
+2026-01-30 11:03:12 [main] WARN  com.revpay.security - LOGIN_FAILED: email=null
+2026-01-30 11:04:00 [main] WARN  com.revpay.security - LOGIN_FAILED: email=null
+2026-01-30 11:05:07 [main] INFO  com.revpay.security - SECURITY_EVENT: type=SECURITY_CREATED, userId=9, details=User security record created
+2026-01-30 11:05:07 [main] INFO  com.revpay.security - REGISTRATION: userId=9, email=security-created
+2026-01-30 11:05:07 [main] INFO  com.revpay.security - REGISTRATION: userId=9, email=abdullah@yahoo.com
+2026-01-30 11:05:24 [main] WARN  com.revpay.security - LOGIN_FAILED: email=null
+2026-01-30 11:05:45 [main] INFO  com.revpay.security - PASSWORD_CHANGED: userId=9
+2026-01-30 11:05:45 [main] INFO  com.revpay.security - PASSWORD_CHANGED: userId=9
+2026-01-30 11:05:45 [main] INFO  com.revpay.security - ACCOUNT_UNLOCKED: userId=9
+2026-01-30 11:06:01 [main] INFO  com.revpay.security - LOGIN_SUCCESS: userId=9, email=null
+2026-01-30 11:06:01 [main] INFO  com.revpay.security - LOGIN_SUCCESS: userId=9, email=abdullah@yahoo.com
+2026-01-30 11:29:12 [main] WARN  com.revpay.security - LOGIN_FAILED: email=null
+2026-01-30 11:29:37 [main] INFO  com.revpay.security - PASSWORD_CHANGED: userId=9
+2026-01-30 11:29:37 [main] INFO  com.revpay.security - PASSWORD_CHANGED: userId=9
+2026-01-30 11:29:38 [main] INFO  com.revpay.security - ACCOUNT_UNLOCKED: userId=9
+2026-01-30 12:00:12 [main] INFO  com.revpay.security - LOGIN_SUCCESS: userId=9, email=null
+2026-01-30 12:00:12 [main] INFO  com.revpay.security - LOGIN_SUCCESS: userId=9, email=abdullah@yahoo.com
+2026-01-30 12:02:14 [main] INFO  com.revpay.security - LOGIN_SUCCESS: userId=5, email=null
+2026-01-30 12:02:14 [main] INFO  com.revpay.security - LOGIN_SUCCESS: userId=5, email=gaffoor@duck.com
+2026-01-30 12:08:29 [main] INFO  com.revpay.security - LOGIN_SUCCESS: userId=5, email=null
+2026-01-30 12:08:29 [main] INFO  com.revpay.security - LOGIN_SUCCESS: userId=5, email=gaffoor@duck.com
